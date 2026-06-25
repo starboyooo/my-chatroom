@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>My Chatroom</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 600px;
+            margin: 40px auto;
+        }
+
+        #chat {
+            border: 1px solid black;
+            height: 300px;
+            overflow-y: auto;
+            padding: 10px;
+            margin-bottom: 10px;
+        }
+
+        input {
+            padding: 8px;
+        }
+
+        button {
+            padding: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<h1>My Chatroom</h1>
+
+<div id="chat"></div>
+
+<input id="username" placeholder="Your name">
+
+<br><br>
+
+<input id="message" placeholder="Type a message">
+
+<button onclick="sendMessage()">Send</button>
+
+<script>
+function sendMessage() {
+
+    let username =
+        document.getElementById("username").value;
+
+    let message =
+        document.getElementById("message").value;
+
+    if(username === "" || message === "") {
+        return;
+    }
+
+    let chat =
+        document.getElementById("chat");
+
+    chat.innerHTML +=
+        "<p><b>" +
+        username +
+        ":</b> " +
+        message +
+        "</p>";
+
+    document.getElementById("message").value = "";
+}
+</script>
+
+</body>
+</html>
